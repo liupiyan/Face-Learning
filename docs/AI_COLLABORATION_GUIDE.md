@@ -1,5 +1,15 @@
 # FaceLab AI 協作背景知識與提示
 
+## 推送前的 AI 審查
+
+開工前，先從團隊遠端 fetch 最新 `main`，再以該版本開任務分支或更新現有工作分支。若上一輪改動仍未合入 `main`，把 PR 連結或分支名稱與狀態告訴 heetah。完整操作見[共同協作規範](TEAM_WORKING_RULES.md#git-workflow)。
+
+可將以下提示交給 AI：
+
+> 我的角色是＿＿，這次任務是＿＿，約定可修改的檔案是＿＿。請用 `git status --short`、`git diff` 和 `git diff --cached` 檢查檔案與改動。提交後，請用 `git diff <團隊遠端>/main...HEAD` 檢查整份準備推送的差異，並列出每個檔案修改的原因。若 PR 指定其他目標分支，再對該分支檢查一次。發現需要改別人的檔案或共用介面時，請先指出影響和測試方式，交由我與負責人協調。
+
+推送前由組員確認 AI 的檢查結果。工作分支保有可執行的完整專案，PR 只交本次任務約定的改動。
+
 這份文件是六位組員在請 AI 協助前要先讀的專案背景。AI 協助解釋、寫程式草稿、檢查介面與整理文件；公式設定依本專案規格與 MATLAB 官方文件。組員要在 MATLAB 執行並檢查後，才把程式與數值當成成果。
 
 ## 專題和工具的關係
@@ -54,7 +64,7 @@ A 和 F 一起確認類別標籤、groupID、報告用語；A 的方法說明也
 
 B 和 C 一起驗收兩個 reducer 介面和維度表。B 把 fitPCA/transformPCA 交給 D、E、F；和 D/E 用 synthetic Z 檢查分類器接線。B 的簡報、書面報告需說清楚 PCA 投影、q 的 rank 規則、各折 q 值與限制。
 
-可給 AI 的提示：我負責 B。依專案規格設計 fitPCA(Xtrain) 和 transformPCA(model,X)。先寫尺寸推導、fit/transform 不變條件和 rank 的容差來源，再給 MATLAB 程式及合成低秩矩陣測試。validation 使用 fit 保存的 mu/W；不要新增 q 門檻或調參流程。
+可給 AI 的提示：我負責 B。依專案規格設計 fitPCA(Xtrain, ytrain) 和 transformPCA(model,X)。先寫尺寸推導、fit/transform 不變條件和 rank 的容差來源，再給 MATLAB 程式及合成低秩矩陣測試。validation 使用 fit 保存的 mu/w；不要新增 q 門檻或調參流程。
 
 ## C｜Fisher LDA
 

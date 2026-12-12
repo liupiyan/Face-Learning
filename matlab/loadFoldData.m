@@ -1,5 +1,11 @@
-function [trainData, validationData, manifest] = loadFoldData(matPath, manifestPath, fold)
+function [trainData, validationData, manifest] = loadFoldData(matPath, manifestPath, fold, featureCount)
 %LOADFOLDDATA Load one shared outer fold after strict row-alignment checks.
+%   FEATURECOUNT (default 1024) is only changed by the preprocessing
+%   sensitivity study.
+
+if nargin < 4
+    featureCount = 1024;
+end
 
 validateattributes(fold, {'numeric'}, ...
     {'scalar', 'real', 'finite', 'integer', '>=', 1, '<=', 5}, ...
@@ -13,7 +19,7 @@ if ~isempty(missingVariables)
         'MAT file is missing required variables: %s.', ...
         strjoin(missingVariables, ', '));
 end
-validateTrainDataset(S.X, S.y, S.sampleID, S.groupID);
+validateTrainDataset(S.X, S.y, S.sampleID, S.groupID, featureCount);
 
 manifestPath = char(string(manifestPath));
 importOptions = detectImportOptions(manifestPath, 'TextType', 'string');

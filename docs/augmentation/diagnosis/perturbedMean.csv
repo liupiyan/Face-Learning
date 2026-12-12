@@ -1,0 +1,5 @@
+validation,GroupCount,mean_ldaBayesAccuracy,mean_ldaBayesAUC,mean_ldaBayesShareMan,mean_ldaScoreShiftInTrainSD,mean_pcaBayesAccuracy,mean_pcaBayesAUC,mean_pcaBayesShareMan
+bright,5,0.82,0.9645,0.66,-0.508540340734822,0.555,0.6095,0.905
+dark,5,0.805,0.9635,0.355,0.518751577091785,0.7,0.699,0.73
+flip,5,0.835,0.919,0.645,-0.175631328572554,0.57,0.557,0.92
+original,5,0.895,0.9635,0.525,0,0.6,0.6845,0.87

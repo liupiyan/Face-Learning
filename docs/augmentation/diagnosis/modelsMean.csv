@@ -1,0 +1,49 @@
+trainingSet,model,GroupCount,mean_dim,mean_accuracy,mean_AUC,mean_sharePredictedMan,mean_ldaTinyWeightShare,mean_trainAUC
+A0,LDA+Bayes drop tiny,5,1,0.895,0.9635,0.525,0,0.999875
+A0,LDA+Bayes formal,5,1,0.895,0.9635,0.525,0,0.999875
+A0,PCA+Bayes drop tiny,5,159,0.6,0.6845,0.87,NaN,NaN
+A0,PCA+Bayes formal,5,159,0.6,0.6845,0.87,NaN,NaN
+A0,PCA+Bayes k=100,5,100,0.865,0.949,0.565,NaN,NaN
+A0,PCA+Bayes k=159,5,159,0.6,0.6845,0.87,NaN,NaN
+A0,PCA+Bayes k=20,5,20,0.81,0.939,0.57,NaN,NaN
+A0,PCA+Bayes k=50,5,50,0.82,0.944,0.62,NaN,NaN
+both,LDA+Bayes drop tiny,5,1,0.76,0.8145,0.47,0,1
+both,LDA+Bayes formal,5,1,0.495,0.495,0.385,0.999999999988739,1
+both,PCA+Bayes drop tiny,5,168,0.5,0.50675,1,NaN,NaN
+both,PCA+Bayes formal,5,479,0.515,0.515,0.375,NaN,NaN
+both,PCA+Bayes k=100,5,100,0.82,0.934,0.62,NaN,NaN
+both,PCA+Bayes k=159,5,159,0.545,0.58,0.955,NaN,NaN
+both,PCA+Bayes k=20,5,20,0.84,0.9205,0.62,NaN,NaN
+both,PCA+Bayes k=50,5,50,0.805,0.9225,0.625,NaN,NaN
+bothExact,LDA+Bayes drop tiny,5,1,0.945,0.9755,0.505,0,1
+bothExact,LDA+Bayes formal,5,1,0.945,0.9755,0.505,0,1
+bothExact,PCA+Bayes drop tiny,5,160,0.525,0.5975,0.945,NaN,NaN
+bothExact,PCA+Bayes formal,5,160,0.525,0.5975,0.945,NaN,NaN
+bothExact,PCA+Bayes k=100,5,100,0.825,0.934,0.615,NaN,NaN
+bothExact,PCA+Bayes k=159,5,159,0.54,0.587,0.96,NaN,NaN
+bothExact,PCA+Bayes k=20,5,20,0.84,0.9205,0.62,NaN,NaN
+bothExact,PCA+Bayes k=50,5,50,0.805,0.9225,0.625,NaN,NaN
+bright,LDA+Bayes drop tiny,5,1,0.83,0.8465,0.46,0,1
+bright,LDA+Bayes formal,5,1,0.54,0.54,0.62,0.999922521850107,1
+bright,PCA+Bayes drop tiny,5,171.8,0.5,0.4755,1,NaN,NaN
+bright,PCA+Bayes formal,5,319,0.565,0.565,0.715,NaN,NaN
+bright,PCA+Bayes k=100,5,100,0.765,0.937,0.705,NaN,NaN
+bright,PCA+Bayes k=159,5,159,0.545,0.591,0.955,NaN,NaN
+bright,PCA+Bayes k=20,5,20,0.805,0.942,0.635,NaN,NaN
+bright,PCA+Bayes k=50,5,50,0.78,0.925,0.68,NaN,NaN
+dark,LDA+Bayes drop tiny,5,1,0.945,0.9675,0.505,0,1
+dark,LDA+Bayes formal,5,1,0.485,0.48275,0.675,0.999997349129453,1
+dark,PCA+Bayes drop tiny,5,160,0.52,0.5755,0.96,NaN,NaN
+dark,PCA+Bayes formal,5,319,0.5,0.5,1,NaN,NaN
+dark,PCA+Bayes k=100,5,100,0.85,0.921,0.47,NaN,NaN
+dark,PCA+Bayes k=159,5,159,0.53,0.5615,0.97,NaN,NaN
+dark,PCA+Bayes k=20,5,20,0.86,0.92,0.54,NaN,NaN
+dark,PCA+Bayes k=50,5,50,0.855,0.9245,0.505,NaN,NaN
+flip,LDA+Bayes drop tiny,5,1,0.95,0.9805,0.52,0,1
+flip,LDA+Bayes formal,5,1,0.95,0.9805,0.52,0,1
+flip,PCA+Bayes drop tiny,5,319,0.5,0.3845,1,NaN,NaN
+flip,PCA+Bayes formal,5,319,0.5,0.3845,1,NaN,NaN
+flip,PCA+Bayes k=100,5,100,0.835,0.9345,0.565,NaN,NaN
+flip,PCA+Bayes k=159,5,159,0.855,0.931,0.545,NaN,NaN
+flip,PCA+Bayes k=20,5,20,0.815,0.94,0.575,NaN,NaN
+flip,PCA+Bayes k=50,5,50,0.82,0.941,0.57,NaN,NaN

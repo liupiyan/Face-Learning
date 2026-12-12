@@ -1,0 +1,3 @@
+variant,gain,rmsResidualVsExactGain,fractionPooledClipped,rmsCentredFeature
+dark,0.8,0.00102508563922248,0,0.112430835137067
+bright,1.2,0.00295212080278,1.953125e-05,0.112430835137067

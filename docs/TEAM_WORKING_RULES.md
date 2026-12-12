@@ -8,7 +8,7 @@ The selected implementation details are in [PROJECT_SPECIFICATIONS.md](PROJECT_S
 
 ## Before coding
 
-1. Read the project specifications, data contract, common rules, and your branch's README.md and AGENTS.md.
+1. Read the project specifications, data contract, common rules, and the [shared AGENTS.md](../AGENTS.md). Follow its link to your role guide.
 2. Get train_dataset.mat from the approved private team location. F creates fold_manifest.csv from these training samples only.
 3. A keeps the official test_dataset.mat in a separate private location. Do not inspect or use its labels while implementing, cross-validating, comparing, or changing methods. F receives it only after the code and settings are frozen.
 4. Check the MATLAB release and required functions with version -release, ver, and which functionName -all.
@@ -33,7 +33,15 @@ F supplies separate five-fold and final-test result tables. Report course-requir
 
 ## Git workflow
 
-Use one role branch per person. Work on assigned files only. Before committing, inspect git status --short and git diff --check, stage named files, commit with a descriptive message, and push to the matching branch. Open a pull request to main and request review. Do not force-push or commit data.
+1. **Start from your assigned team branch.** Run `git status --short` and fetch the team remote. Use `git fetch upstream` if `origin` is your fork, or `git fetch origin` if `origin` is the team repository. Branch from the remote-tracking ref for your role. If your work needs an interface change from `main`, coordinate a targeted update to your team branch with heetah.
+2. **Review the diff against the PR target.** Use `git status --short` to find new files, `git diff` for unstaged edits, and `git diff --cached` for staged edits. Stage named files and use `git diff --cached --check` before committing. For a Bayes PR, review `git diff upstream/feature/d-bayes...HEAD`. Substitute your assigned branch and team remote, then confirm the intended files in GitHub's **Files changed** tab.
+3. **Coordinate changes that cross role boundaries.** If another role's code or a shared interface needs to change, tell the owner which file or interface is affected, why the change is needed, and how it will be tested. Agree who will implement and review it before editing. If the two changes are delivered separately, link the dependent PRs so F knows which versions to test together.
+
+Push your task branch and open a PR to your assigned team branch. The role audit checks authorship, the target branch, and assigned file paths. Request review and record the MATLAB release, tested commit, and test result.
+
+When role changes are ready to integrate, the maintainer starts an `integration/*` branch from the current `main`, copies the reviewed files under `matlab/` and `tests/`, and opens a PR to `main`. If `main` advances, update the integration branch before merging. For MATLAB or test changes, check the **MATLAB integration** workflow, which exercises the shared fold handoff to PCA and LDA with synthetic data. Keep private data out of commits and leave shared branch history intact.
+
+For a selective integration, run `git fetch origin`, then `git switch -c integration/<task> origin/main`. Copy individual paths with `git restore --source origin/<role-branch> -- <file1> <file2>` and stage those paths explicitly. After committing, check `git diff --name-status origin/main...HEAD` against the reviewed file list. Submit shared documentation, repository configuration, or assets in a dedicated PR. Edit role-specific instructions in `docs/roles/`.
 
 ## AI use
 

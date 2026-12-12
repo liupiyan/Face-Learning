@@ -1,16 +1,22 @@
-function summary = validateTrainDataset(X, y, sampleID, groupID)
+function summary = validateTrainDataset(X, y, sampleID, groupID, expectedFeatures)
 %VALIDATETRAINDATASET Validate the private v1.1 training-data contract.
 %   SUMMARY = VALIDATETRAINDATASET(X,Y,SAMPLEID,GROUPID) stops on any
 %   contract violation. It deliberately returns counts only, never private
 %   identifiers or feature values.
+%   EXPECTEDFEATURES (default 1024) exists only for the preprocessing
+%   sensitivity study; the formal pipeline always uses 1024.
 
 expectedRows = 200;
-expectedFeatures = 1024;
+if nargin < 5
+    expectedFeatures = 1024;
+end
+validateattributes(expectedFeatures, {'numeric'}, ...
+    {'scalar', 'integer', 'positive'}, mfilename, 'expectedFeatures');
 expectedLabels = ["man"; "woman"];
 
 if ~isa(X, 'double') || ~isreal(X) || ~isequal(size(X), [expectedRows, expectedFeatures])
     error('FaceLab:InvalidXShape', ...
-        'X must be a real 200-by-1024 double matrix.');
+        'X must be a real 200-by-%d double matrix.', expectedFeatures);
 end
 if ~all(isfinite(X(:)))
     error('FaceLab:NonFiniteX', 'X must not contain NaN or Inf values.');
